@@ -1,6 +1,6 @@
 # 编译器设置
 CXX = g++
-CXXFLAGS = -Wall -O2 -std=c++17 -DUNICODE -D_UNICODE
+CXXFLAGS = -Wall -O2 -std=c++17 -DUNICODE -D_UNICODE  -lole32 -luuid
 
 # 链接器设置
 # -mwindows: 编译为 Windows GUI 程序，不显示控制台窗口

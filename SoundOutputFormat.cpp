@@ -5,10 +5,12 @@
 #include <mmreg.h>
 #include <ksmedia.h>
 
-const GUID KSDATAFORMAT_SUBTYPE_PCM = {
-    0x00000001, 0x0000, 0x0010,
-    { 0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71 }
-};
+#ifndef KSDATAFORMAT_SUBTYPE_PCM
+#define STATIC_KSDATAFORMAT_SUBTYPE_PCM \
+    0x00000001G, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71
+DEFINE_GUIDSTRUCT("00000001-0000-0010-8000-00aa00389b71", KSDATAFORMAT_SUBTYPE_PCM);
+#define KSDATAFORMAT_SUBTYPE_PCM DEFINE_GUIDNAMED(KSDATAFORMAT_SUBTYPE_PCM)
+#endif
 
 // #pragma comment(lib, "ole32.lib")
 // #pragma comment(lib, "Propsys.lib")
